@@ -1,11 +1,11 @@
 # Technical details
 
-Research code for deciding whether a group of flagged VM backup anomalies is a syncronized attack campaign or a set of coincidental events, using a dual-stream
+Research code for deciding whether a group of flagged VM backup anomalies is a synchronized attack campaign or a set of coincidental events, using a dual-stream
 (temporal and spatial) graph neural network over an enterprise infrastructure graph.
 
 ## Setup
 
-Python 3.14 or newer
+Python 3.10 or newer (all results were produced with Python 3.12.3).
 
 ```bash
 python -m venv .venv
@@ -373,8 +373,8 @@ Outputs, all in the output directory:
 | `figures/*.png` | class distribution, training and validation curves per fold, learning curves of the feature baselines, precision-recall curve with the operating points, confusion matrices before and after, false positive rate per model |
 
 The reports hold numbers only. "Beats baseline?" is computed: Y when the proposed model has the
-higher mean CV F1 and the paired t-test p-value is below `alpha`. The default spec trains about 50
-GNNs on 1,500 episodes, which takes several hours on a CPU.
+higher mean CV F1 and the paired t-test p-value is below `alpha`. The default spec trains about 65
+GNNs on 1,500 episodes, which took a little over 7 hours on a CPU laptop.
 
 ## Results dashboard
 
@@ -384,7 +384,7 @@ python run_dashboard.py
 ```
 
 A Streamlit app in `dashboard/` that reads the files written by `run_crossval.py` and opens in
-the browser. Charts are drawn with matplotlib. It has three pages:
+the browser. Charts are drawn with matplotlib. It has four pages:
 
 - **Overview**: the class split, the method in five steps, the headline test scores of the
   proposed model and one finding per compared model, worded from its p-value;
@@ -392,7 +392,11 @@ the browser. Charts are drawn with matplotlib. It has three pages:
   model, precision-recall and ROC curves, confusion matrices and the significance tests;
 - **Ablation and false alarms**: the ablation, the false alarm fixes with the test scores
   before and after, the share of each episode pattern every model flags, and the training
-  curves per fold.
+  curves per fold;
+- **Graph view**: one test episode drawn as a graph (networks, flagged VMs in event order,
+  backup images, storage pools, the gaps between events) and as a radial picture of every VM
+  on the networks it touches, with what the proposed GNN and the random forest decided. It also
+  reads `infrastructure_graph_edges.csv` and `synthetic_backup_telemetry.csv`.
 
 The output folder can be changed in the sidebar.
 
@@ -423,7 +427,7 @@ src/cadgnn/
   experiments/        experiment specs, runner, summaries, parameter table
   crossval/           cross-validation study, significance tests, reports and figures
   config.py, cli.py   configuration and command line
-dashboard/            Streamlit results dashboard (overview and two pages)
+dashboard/            Streamlit results dashboard (overview and three pages)
 tests/                pytest suite
 ```
 

@@ -111,8 +111,8 @@ def confusion(row: pd.Series):
             ax.text(j, i, f"{cells[i, j]}\n{words[i][j]}", ha="center", va="center", fontsize=9,
                     color=INK)
 
-    ax.set_xticks([0, 1], ["Coincidental", "Syncronized"])
-    ax.set_yticks([0, 1], ["Coincidental", "Syncronized"])
+    ax.set_xticks([0, 1], ["Coincidental", "Synchronized"])
+    ax.set_yticks([0, 1], ["Coincidental", "Synchronized"])
     ax.set_xlabel("Predicted")
     ax.set_ylabel("Actual")
 

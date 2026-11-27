@@ -162,11 +162,11 @@ def load(folder: str) -> Results | None:
 
 def setup(title: str) -> Results:
     """Page config, style and the sidebar. Stops the page if there are no results."""
-    st.set_page_config(page_title=f"{title} | Syncronized Attack Detection", layout="wide",
+    st.set_page_config(page_title=f"{title} | Synchronized Attack Detection", layout="wide",
                        initial_sidebar_state="expanded")
     st.markdown(CSS, unsafe_allow_html=True)
     with st.sidebar:
-        st.markdown("### Syncronized Attack\nDetection Using GNN")
+        st.markdown("### Synchronized Attack\nDetection Using GNN")
         st.markdown("MSc Thesis, National College of Ireland")
 
         st.markdown("---")
@@ -177,7 +177,7 @@ def setup(title: str) -> Results:
         st.markdown("---")
         st.markdown("**Pages**")
         st.markdown("- Overview: data and key findings\n- Model comparison\n"
-                    "- Ablation and false alarms")
+                    "- Ablation and false alarms\n- Graph view: one episode as a graph")
         if st.button("Reload results"):
             st.cache_data.clear()
             st.rerun()
@@ -198,14 +198,14 @@ def section(title: str, text: str = "") -> None:
                 unsafe_allow_html=True)
 
 
-def kpi(column, label: str, value: str, sub: str, colour: str = NAVY) -> None:
+def kpi(column, label: str, value: str, sub: str, colour: str = NAVY, size: int = 30) -> None:
     column.markdown(
         f'<div class="kpi-box" style="border-left-color:{colour};">'
 
         f'<div class="kpi-label">{label}</div>'
 
 
-        f'<div class="kpi-value" style="color:{colour};">{value}</div>'
+        f'<div class="kpi-value" style="color:{colour};font-size:{size}px;">{value}</div>'
         f'<div class="kpi-sub">{sub}</div></div>',
         unsafe_allow_html=True,
     )

@@ -1,9 +1,9 @@
-# Syncronized Attack Detection Using GNN
+# Synchronized Attack Detection Using GNN
 
 **MSc Data Analytics, National College of Ireland**
 
 A dual-stream graph neural network that looks at a group of suspicious VM backup events and
-decides: is this **one syncronized attack** moving through the infrastructure, or **unrelated
+decides: is this **one synchronized attack** moving through the infrastructure, or **unrelated
 incidents** that just happened at the same time?
 
 ---
@@ -14,7 +14,7 @@ Backup anomaly detectors flag single VMs, for example a backup whose files sudde
 encrypted. In a large enterprise, many VMs get flagged every day. A security analyst then has
 to answer a harder question: do some of these alerts belong together?
 
-| | Syncronized attack | Coincidental incidents |
+| | Synchronized attack | Coincidental incidents |
 |---|---|---|
 | What happens | An attacker spreads from VM to VM | Unrelated VMs have problems |
 | Timing | One after another, minutes or hours apart | Random, often spread over days |
@@ -52,14 +52,14 @@ storage pools and networks. The model reads it in two ways at once:
 - The **episode summary** gives whole-episode numbers that message passing finds hard to count.
 
 The data comes from a synthetic generator calibrated on public ransomware and file system
-traces: 1,500 episodes, 1,000 coincidental and 500 syncronized, with hard cases on purpose
+traces: 1,500 episodes, 1,000 coincidental and 500 synchronized, with hard cases on purpose
 (slow campaigns, look-alike patch rollouts, missed events).
 
 ---
 
 ## Dashboard preview
 
-A Streamlit dashboard shows every result of the study in three pages.
+A Streamlit dashboard shows every result of the study in four pages.
 
 **Overview:** the data, the method and the key findings
 
@@ -72,6 +72,14 @@ A Streamlit dashboard shows every result of the study in three pages.
 **Ablation and false alarms:** what each part adds and how false alarms were reduced
 
 ![Ablation and false alarms page](docs/images/dashboard_ablation.png)
+
+**Graph view:** pick any test episode and see it as a graph. The top picture is the episode as
+the model sees it: networks, the flagged VMs in time order, their backups and storage pools. The
+dark picture shows all the VMs on those networks, with the flagged ones numbered in the order
+they were hit. Here a fast campaign hops across five networks through two shared storage pools,
+and both the GNN and the random forest call it correctly.
+
+![Graph view page](docs/images/dashboard_graph_view.png)
 
 ---
 
@@ -107,7 +115,7 @@ Precision-recall and ROC curves on the test part:
 ![Precision-recall and ROC curves](docs/images/pr_roc_curves.png)
 
 Which kinds of episode each model flags. Coincidental patterns on the left should be low,
-syncronized campaigns on the right should be high:
+synchronized campaigns on the right should be high:
 
 ![Flag rate per episode pattern](docs/images/error_patterns.png)
 
@@ -133,7 +141,7 @@ pip install "streamlit>=1.40" #dashboard
 python run_generator.py   # synthetic telemetry
 python run_graph_builder.py   #one graph per episode
 python run_training.py # training
-python run_crossval.py  # Full comparison study (Approx 4-5 hours on normal machine)
+python run_crossval.py  # full comparison study (a little over 7 hours on a CPU laptop)
 python run_evaluation.py # Optional, to validate result
 python run_dashboard.py   # open the dashboard (http://localhost:8501/)
 ```

@@ -24,7 +24,7 @@ data = setup("Overview")
 final = data.results.set_index("model").loc[data.final]
 counts = data.class_counts.set_index("part")
 
-header("Syncronized Attack Detection Using GNN",
+header("Synchronized Attack Detection Using GNN",
        "Dual-stream graph neural network on VM backup telemetry &nbsp;|&nbsp; "
        "5-fold cross-validation &nbsp;|&nbsp; synthetic episodes")
 

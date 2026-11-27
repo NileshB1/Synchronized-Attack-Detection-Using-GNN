@@ -1,4 +1,4 @@
-# These are relative paths and resolved agaist current directory
+# Relative paths are resolved against the folder of this file (configs/).
 seed: 8304
 log_level: INFO
 

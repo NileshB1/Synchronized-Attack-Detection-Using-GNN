@@ -31,8 +31,8 @@ tuning:
     learning_rate: [0.001, 0.003]
 
 false_positives:
-  fp_cost: 2.0           # a false alarm costs twice a miss in the loss
-  min_precision: 0.9     # precision floor for the precision threshold
+  fp_cost: 2.0  # a false alarm costs twice a miss in the loss
+  min_precision: 0.9  # precision floor for the precision threshold
   max_recall_drop: 0.05  # a fix may lose at most this much mean recall
 
 alpha: 0.05
