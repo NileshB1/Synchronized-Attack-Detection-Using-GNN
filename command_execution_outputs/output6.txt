@@ -1,0 +1,64 @@
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>set PYTHONPATH=src
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python -m cadgnn --config configs/default.yaml params
+2026-11-28 16:07:30 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+| Setting | Component | Controls | Default | Current | Values to try |
+| --- | --- | --- | --- | --- | --- |
+| `graph.min_episode_events` | graph construction | smallest episode turned into a graph | 2 | 2 | 2, 3 |
+| `model.architecture` | baseline | dual_stream, or the CONTINUUM-style chained GAT then GRU | dual_stream | dual_stream | dual_stream, chained |
+| `model.hidden_dim` | both streams | width of node and sequence representations | 64 | 64 | 32, 64, 128 |
+| `model.temporal_dim` | temporal stream | size of the temporal episode vector | 64 | 64 | 32, 64 |
+| `model.spatial_dim` | spatial stream | size of the spatial episode vector | 64 | 64 | 32, 64 |
+| `model.temporal_layers` | temporal stream | stacked GRU layers | 1 | 1 | 1, 2 |
+| `model.spatial_layers` | spatial stream | GAT layers (2 lets VMs on one network see each other) | 2 | 2 | 1, 2, 3 |
+| `model.spatial_heads` | spatial stream | attention heads per GAT layer | 2 | 2 | 1, 2, 4 |
+| `model.use_temporal` | ablation | temporal stream on or off | True | True | true, false |
+| `model.use_spatial` | ablation | spatial stream on or off | True | True | true, false |
+| `model.fusion` | fusion | how the two streams are combined | gated | gated | gated, concat |
+| `model.fusion_dim` | fusion | size of the fused vector | 64 | 64 | 32, 64 |
+| `model.step_links` | temporal stream | network and storage link to the previous event | True | True | true, false |
+| `model.use_summary` | fusion | whole-episode numbers joined to the fused vector | True | True | true, false |
+| `model.dropout` | all | dropout rate | 0.1 | 0.1 | 0.0, 0.1, 0.3 |
+| `model.device` | runtime | cpu, cuda or auto | auto | auto | not tuned |
+| `training.val_fraction` | split | share of episodes for validation | 0.2 | 0.2 | 0.2 |
+| `training.test_fraction` | split | share of episodes held out for testing | 0.2 | 0.1 | 0.1, 0.2 |
+| `training.epochs` | training | maximum epochs | 100 | 100 | 100, 200 |
+| `training.batch_size` | training | episodes per batch | 16 | 16 | 8, 16, 32 |
+| `training.learning_rate` | training | Adam learning rate | 0.001 | 0.001 | 1e-3, 3e-4 |
+| `training.weight_decay` | training | L2 penalty in Adam | 0.0001 | 0.0001 | 0, 1e-4, 1e-3 |
+| `training.patience` | training | epochs without validation gain before stopping | 15 | 15 | 15 |
+| `training.threshold_strategy` | decision | best validation F1, or best recall under an FPR cap or precision floor | f1 | f1 | f1, fpr, precision |
+| `training.max_fpr` | decision | FPR cap for the fpr strategy (alert fatigue) | 0.1 | 0.1 | 0.05, 0.1 |
+| `training.min_precision` | decision | precision floor for the precision strategy | 0.9 | 0.9 | 0.8, 0.9 |
+| `training.balancing` | imbalance | class weights, or resampling of the training part | class_weight | class_weight | class_weight, none, oversample, undersample |
+| `training.fp_cost` | false positives | loss weight of a coincidental episode | 1.0 | 1.0 | 1, 2, 4 |
+
+
+
+
+The 65 are GNN training runs, the model was trained from scratch 65 times. like this:
+
+Part of the study	Calculation	Trainings
+1. Learning rate tuning	2 values (0.001, 0.003)	2
+2. Balancing comparison	4 methods (class weight, none, oversample, undersample) × 5 folds	20
+3. Model comparison	6 other GNN variants (concat, temporal only, spatial only, no step links, no summary, CONTINUUM-style) × 5 folds	30
+4. False alarm fixes	cost-sensitive loss × 5 folds	5
+5. Final training on the full 1,050	7 GNN variants + 1 for the false-alarm fix	8
+Total		65
+
+
+
+1,500 episodes * 4.7 ≈ 7,079 anomalous backups
+
+That matches the data:
+
+Count
+Coincidental anomalous backups	4,254
+Coordinated (attack) anomalous backups	2,825
+Total anomalous	7,079
+Normal backups (not in any episode)	72,000
+All backup events	79,079
+Split by class:
+
+1,000 coincidental episodes × about 4.3 = 4,254
+500 attack episodes × about 5.7 = 2,825

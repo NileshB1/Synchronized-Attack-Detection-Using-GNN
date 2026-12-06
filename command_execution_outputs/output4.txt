@@ -1,0 +1,648 @@
+D:\raw-data\NCI\Projects-Sem-III\Thesis Code>.venv\Scripts\activate.bat
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_generator.py
+2026-11-11 01:38:47 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+2026-11-11 01:38:48 INFO    cadgnn: mean weighted score: benign 0.273, infected 0.347
+2026-11-11 01:38:49 INFO    cadgnn.generator.events: generated 74844 events on 24500 nodes / 36000 edges (seed 8304)
+74844 events: none=72000, coincidental=1730, coordinated=1114
+  wrote output\synthetic_backup_telemetry.csv
+  wrote output\infrastructure_graph_nodes.csv
+  wrote output\infrastructure_graph_edges.csv
+  wrote output\experiment_manifest.json
+  wrote output\episode_patterns.csv
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_graph_builder.py
+2026-11-11 01:38:55 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+600 episode graphs from 74844 events
+                  episodes  mean_vms  mean_networks  mean_components  mean_span_hours
+y
+coincidental (0)       400      4.32           3.26             3.24            29.75
+coordinated (1)        200      5.57           2.10             1.27             9.61
+  wrote output\episode_graphs.pt
+  wrote output\episode_summary.csv
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_training.py
+2026-11-11 01:39:05 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+2026-11-11 01:39:08 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:39:36 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 01:39:36 INFO    cadgnn.training.trainer: best validation loss 0.2665 at epoch 14
+split: 360 train, 120 validation, 120 test
+trained 29 epochs, best at epoch 14
+threshold 0.6296 (validation F1 0.884, FPR 0.100)
+  wrote output\model\coordination_model.pt
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_evaluation.py
+2026-11-11 01:39:43 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+test episodes: 120 (40 coordinated)
+precision 0.773  recall 0.850  f1 0.810  FPR 0.125  FNR 0.150
+ROC-AUC 0.957  PR-AUC 0.937
+confusion matrix: tp=34 fp=10 tn=70 fn=6
+  wrote output\evaluation\metrics.json
+  wrote output\evaluation\decisions.json
+  wrote output\evaluation\decision_report.md
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_baselines.py
+2026-11-11 01:40:00 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+split: 360 train, 120 validation, 120 test
+rule_based           f1 0.780  precision 0.650  recall 0.975  FPR 0.263  ROC-AUC 0.927  PR-AUC 0.787
+logistic_regression  f1 0.877  precision 0.970  recall 0.800  FPR 0.013  ROC-AUC 0.978  PR-AUC 0.961
+random_forest        f1 0.894  precision 0.844  recall 0.950  FPR 0.087  ROC-AUC 0.989  PR-AUC 0.981
+  wrote output\baselines\metrics.json
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>python run_experiments.py
+2026-11-11 01:40:25 INFO    cadgnn: configuration: seed=8304 log_level=INFO datasets_dir=datasets output_dir=output
+2026-11-11 01:40:28 INFO    cadgnn: 125 runs: 5 scenario(s) * 5 seed(s) * 5 variant(s)
+2026-11-11 01:40:30 INFO    cadgnn.generator.events: generated 74790 events on 24500 nodes / 36000 edges (seed 1)
+2026-11-11 01:40:31 INFO    cadgnn.experiments.runner: running default / seed 1 / gated
+2026-11-11 01:40:31 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:40:51 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:40:51 INFO    cadgnn.training.trainer: best validation loss 0.5098 at epoch 5
+2026-11-11 01:40:52 INFO    cadgnn.experiments.runner: running default / seed 1 / concat
+2026-11-11 01:40:52 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:41:18 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:41:18 INFO    cadgnn.training.trainer: best validation loss 0.5172 at epoch 5
+2026-11-11 01:41:20 INFO    cadgnn.experiments.runner: running default / seed 1 / temporal_only
+2026-11-11 01:41:21 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:41:31 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:41:31 INFO    cadgnn.training.trainer: best validation loss 0.7531 at epoch 5
+2026-11-11 01:41:33 INFO    cadgnn.experiments.runner: running default / seed 1 / spatial_only
+2026-11-11 01:41:34 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:41:53 INFO    cadgnn.training.trainer: stopping early at epoch 18, best was 3
+2026-11-11 01:41:53 INFO    cadgnn.training.trainer: best validation loss 0.5150 at epoch 3
+2026-11-11 01:41:56 INFO    cadgnn.experiments.runner: running default / seed 1 / continuum_style
+2026-11-11 01:41:57 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:43:00 INFO    cadgnn.training.trainer: stopping early at epoch 23, best was 8
+2026-11-11 01:43:00 INFO    cadgnn.training.trainer: best validation loss 0.3980 at epoch 8
+2026-11-11 01:43:04 INFO    cadgnn.experiments.runner: running default / seed 1 / baselines
+2026-11-11 01:43:09 INFO    cadgnn.generator.events: generated 74823 events on 24500 nodes / 36000 edges (seed 2)
+2026-11-11 01:43:12 INFO    cadgnn.experiments.runner: running default / seed 2 / gated
+2026-11-11 01:43:13 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:43:47 INFO    cadgnn.training.trainer: stopping early at epoch 21, best was 6
+2026-11-11 01:43:47 INFO    cadgnn.training.trainer: best validation loss 0.5013 at epoch 6
+2026-11-11 01:43:49 INFO    cadgnn.experiments.runner: running default / seed 2 / concat
+2026-11-11 01:43:49 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:44:27 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 01:44:27 INFO    cadgnn.training.trainer: best validation loss 0.5485 at epoch 7
+2026-11-11 01:44:29 INFO    cadgnn.experiments.runner: running default / seed 2 / temporal_only
+2026-11-11 01:44:29 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:44:44 INFO    cadgnn.training.trainer: stopping early at epoch 23, best was 8
+2026-11-11 01:44:44 INFO    cadgnn.training.trainer: best validation loss 0.7481 at epoch 8
+2026-11-11 01:44:45 INFO    cadgnn.experiments.runner: running default / seed 2 / spatial_only
+2026-11-11 01:44:46 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:45:26 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 01:45:26 INFO    cadgnn.training.trainer: best validation loss 0.5605 at epoch 10
+2026-11-11 01:45:28 INFO    cadgnn.experiments.runner: running default / seed 2 / continuum_style
+2026-11-11 01:45:29 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:47:35 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 01:47:35 INFO    cadgnn.training.trainer: best validation loss 0.4525 at epoch 13
+2026-11-11 01:47:43 INFO    cadgnn.experiments.runner: running default / seed 2 / baselines
+2026-11-11 01:47:54 INFO    cadgnn.generator.events: generated 74867 events on 24500 nodes / 36000 edges (seed 3)
+2026-11-11 01:47:59 INFO    cadgnn.experiments.runner: running default / seed 3 / gated
+2026-11-11 01:48:00 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:49:27 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:49:27 INFO    cadgnn.training.trainer: best validation loss 0.4167 at epoch 5
+2026-11-11 01:49:29 INFO    cadgnn.experiments.runner: running default / seed 3 / concat
+2026-11-11 01:49:30 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:50:49 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 01:50:49 INFO    cadgnn.training.trainer: best validation loss 0.3462 at epoch 10
+2026-11-11 01:50:52 INFO    cadgnn.experiments.runner: running default / seed 3 / temporal_only
+2026-11-11 01:50:54 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:51:18 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 01:51:18 INFO    cadgnn.training.trainer: best validation loss 0.6299 at epoch 7
+2026-11-11 01:51:19 INFO    cadgnn.experiments.runner: running default / seed 3 / spatial_only
+2026-11-11 01:51:20 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:52:01 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 01:52:01 INFO    cadgnn.training.trainer: best validation loss 0.3883 at epoch 12
+2026-11-11 01:52:03 INFO    cadgnn.experiments.runner: running default / seed 3 / continuum_style
+2026-11-11 01:52:03 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:55:57 INFO    cadgnn.training.trainer: stopping early at epoch 51, best was 36
+2026-11-11 01:55:57 INFO    cadgnn.training.trainer: best validation loss 0.3867 at epoch 36
+2026-11-11 01:56:03 INFO    cadgnn.experiments.runner: running default / seed 3 / baselines
+2026-11-11 01:56:13 INFO    cadgnn.generator.events: generated 74820 events on 24500 nodes / 36000 edges (seed 4)
+2026-11-11 01:56:18 INFO    cadgnn.experiments.runner: running default / seed 4 / gated
+2026-11-11 01:56:18 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:57:15 INFO    cadgnn.training.trainer: stopping early at epoch 18, best was 3
+2026-11-11 01:57:15 INFO    cadgnn.training.trainer: best validation loss 0.4849 at epoch 3
+2026-11-11 01:57:20 INFO    cadgnn.experiments.runner: running default / seed 4 / concat
+2026-11-11 01:57:22 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:58:53 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:58:53 INFO    cadgnn.training.trainer: best validation loss 0.4369 at epoch 5
+2026-11-11 01:58:59 INFO    cadgnn.experiments.runner: running default / seed 4 / temporal_only
+2026-11-11 01:59:00 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 01:59:31 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 01:59:31 INFO    cadgnn.training.trainer: best validation loss 0.7770 at epoch 5
+2026-11-11 01:59:35 INFO    cadgnn.experiments.runner: running default / seed 4 / spatial_only
+2026-11-11 01:59:36 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:01:32 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 02:01:32 INFO    cadgnn.training.trainer: best validation loss 0.4707 at epoch 13
+2026-11-11 02:01:36 INFO    cadgnn.experiments.runner: running default / seed 4 / continuum_style
+2026-11-11 02:01:36 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:04:23 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 02:04:23 INFO    cadgnn.training.trainer: best validation loss 0.4872 at epoch 14
+2026-11-11 02:04:31 INFO    cadgnn.experiments.runner: running default / seed 4 / baselines
+2026-11-11 02:04:41 INFO    cadgnn.generator.events: generated 74862 events on 24500 nodes / 36000 edges (seed 5)
+2026-11-11 02:04:45 INFO    cadgnn.experiments.runner: running default / seed 5 / gated
+2026-11-11 02:04:46 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:05:51 INFO    cadgnn.training.trainer: stopping early at epoch 30, best was 15
+2026-11-11 02:05:51 INFO    cadgnn.training.trainer: best validation loss 0.2953 at epoch 15
+2026-11-11 02:05:53 INFO    cadgnn.experiments.runner: running default / seed 5 / concat
+2026-11-11 02:05:54 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:06:52 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 02:06:52 INFO    cadgnn.training.trainer: best validation loss 0.2805 at epoch 14
+2026-11-11 02:06:53 INFO    cadgnn.experiments.runner: running default / seed 5 / temporal_only
+2026-11-11 02:06:54 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:07:07 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 02:07:07 INFO    cadgnn.training.trainer: best validation loss 0.7322 at epoch 5
+2026-11-11 02:07:08 INFO    cadgnn.experiments.runner: running default / seed 5 / spatial_only
+2026-11-11 02:07:09 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:08:15 INFO    cadgnn.training.trainer: stopping early at epoch 37, best was 22
+2026-11-11 02:08:15 INFO    cadgnn.training.trainer: best validation loss 0.2844 at epoch 22
+2026-11-11 02:08:17 INFO    cadgnn.experiments.runner: running default / seed 5 / continuum_style
+2026-11-11 02:08:17 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:11:48 INFO    cadgnn.training.trainer: stopping early at epoch 55, best was 40
+2026-11-11 02:11:48 INFO    cadgnn.training.trainer: best validation loss 0.2115 at epoch 40
+2026-11-11 02:11:52 INFO    cadgnn.experiments.runner: running default / seed 5 / baselines
+2026-11-11 02:11:57 INFO    cadgnn.generator.events: generated 72765 events on 24500 nodes / 36000 edges (seed 1)
+2026-11-11 02:11:58 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / gated
+2026-11-11 02:11:59 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:12:51 INFO    cadgnn.training.trainer: best validation loss 0.0005 at epoch 100
+2026-11-11 02:12:52 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / concat
+2026-11-11 02:12:52 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:13:24 INFO    cadgnn.training.trainer: stopping early at epoch 68, best was 53
+2026-11-11 02:13:24 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 53
+2026-11-11 02:13:25 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / temporal_only
+2026-11-11 02:13:25 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:13:29 INFO    cadgnn.training.trainer: stopping early at epoch 23, best was 8
+2026-11-11 02:13:29 INFO    cadgnn.training.trainer: best validation loss 0.0673 at epoch 8
+2026-11-11 02:13:30 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / spatial_only
+2026-11-11 02:13:30 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:13:50 INFO    cadgnn.training.trainer: stopping early at epoch 52, best was 37
+2026-11-11 02:13:50 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 37
+2026-11-11 02:13:51 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / continuum_style
+2026-11-11 02:13:51 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:15:08 INFO    cadgnn.training.trainer: best validation loss 0.0006 at epoch 100
+2026-11-11 02:15:10 INFO    cadgnn.experiments.runner: running no_overlap / seed 1 / baselines
+2026-11-11 02:15:16 INFO    cadgnn.generator.events: generated 72745 events on 24500 nodes / 36000 edges (seed 2)
+2026-11-11 02:15:17 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / gated
+2026-11-11 02:15:17 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:16:03 INFO    cadgnn.training.trainer: best validation loss 0.0006 at epoch 100
+2026-11-11 02:16:04 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / concat
+2026-11-11 02:16:04 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:16:44 INFO    cadgnn.training.trainer: stopping early at epoch 93, best was 78
+2026-11-11 02:16:44 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 78
+2026-11-11 02:16:45 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / temporal_only
+2026-11-11 02:16:45 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:16:50 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 02:16:50 INFO    cadgnn.training.trainer: best validation loss 0.0932 at epoch 13
+2026-11-11 02:16:51 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / spatial_only
+2026-11-11 02:16:51 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:17:24 INFO    cadgnn.training.trainer: stopping early at epoch 90, best was 75
+2026-11-11 02:17:24 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 75
+2026-11-11 02:17:25 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / continuum_style
+2026-11-11 02:17:25 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:18:37 INFO    cadgnn.training.trainer: best validation loss 0.0007 at epoch 100
+2026-11-11 02:18:39 INFO    cadgnn.experiments.runner: running no_overlap / seed 2 / baselines
+2026-11-11 02:18:43 INFO    cadgnn.generator.events: generated 72764 events on 24500 nodes / 36000 edges (seed 3)
+2026-11-11 02:18:44 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / gated
+2026-11-11 02:18:44 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:19:23 INFO    cadgnn.training.trainer: best validation loss 0.0005 at epoch 100
+2026-11-11 02:19:24 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / concat
+2026-11-11 02:19:24 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:20:04 INFO    cadgnn.training.trainer: stopping early at epoch 95, best was 80
+2026-11-11 02:20:04 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 80
+2026-11-11 02:20:04 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / temporal_only
+2026-11-11 02:20:05 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:20:14 INFO    cadgnn.training.trainer: stopping early at epoch 62, best was 47
+2026-11-11 02:20:14 INFO    cadgnn.training.trainer: best validation loss 0.0051 at epoch 47
+2026-11-11 02:20:14 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / spatial_only
+2026-11-11 02:20:14 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:20:53 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 87
+2026-11-11 02:20:54 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / continuum_style
+2026-11-11 02:20:54 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:22:12 INFO    cadgnn.training.trainer: best validation loss 0.0006 at epoch 100
+2026-11-11 02:22:13 INFO    cadgnn.experiments.runner: running no_overlap / seed 3 / baselines
+2026-11-11 02:22:17 INFO    cadgnn.generator.events: generated 72762 events on 24500 nodes / 36000 edges (seed 4)
+2026-11-11 02:22:18 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / gated
+2026-11-11 02:22:18 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:23:09 INFO    cadgnn.training.trainer: best validation loss 0.0005 at epoch 100
+2026-11-11 02:23:10 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / concat
+2026-11-11 02:23:10 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:23:51 INFO    cadgnn.training.trainer: stopping early at epoch 89, best was 74
+2026-11-11 02:23:51 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 74
+2026-11-11 02:23:52 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / temporal_only
+2026-11-11 02:23:52 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:23:56 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 02:23:56 INFO    cadgnn.training.trainer: best validation loss 0.0034 at epoch 14
+2026-11-11 02:23:57 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / spatial_only
+2026-11-11 02:23:57 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:24:25 INFO    cadgnn.training.trainer: stopping early at epoch 75, best was 60
+2026-11-11 02:24:25 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 60
+2026-11-11 02:24:26 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / continuum_style
+2026-11-11 02:24:26 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:25:57 INFO    cadgnn.training.trainer: best validation loss 0.0008 at epoch 100
+2026-11-11 02:25:59 INFO    cadgnn.experiments.runner: running no_overlap / seed 4 / baselines
+2026-11-11 02:26:03 INFO    cadgnn.generator.events: generated 72749 events on 24500 nodes / 36000 edges (seed 5)
+2026-11-11 02:26:04 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / gated
+2026-11-11 02:26:04 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:26:49 INFO    cadgnn.training.trainer: best validation loss 0.0004 at epoch 100
+2026-11-11 02:26:50 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / concat
+2026-11-11 02:26:50 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:27:17 INFO    cadgnn.training.trainer: stopping early at epoch 64, best was 49
+2026-11-11 02:27:17 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 49
+2026-11-11 02:27:18 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / temporal_only
+2026-11-11 02:27:18 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:27:27 INFO    cadgnn.training.trainer: stopping early at epoch 60, best was 45
+2026-11-11 02:27:27 INFO    cadgnn.training.trainer: best validation loss 0.0002 at epoch 45
+2026-11-11 02:27:27 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / spatial_only
+2026-11-11 02:27:28 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:28:04 INFO    cadgnn.training.trainer: stopping early at epoch 94, best was 79
+2026-11-11 02:28:04 INFO    cadgnn.training.trainer: best validation loss 0.0000 at epoch 79
+2026-11-11 02:28:05 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / continuum_style
+2026-11-11 02:28:05 INFO    cadgnn.training.run: split: 90 train, 30 val, 30 test
+2026-11-11 02:53:13 INFO    cadgnn.training.trainer: best validation loss 0.0006 at epoch 100
+2026-11-11 02:53:14 INFO    cadgnn.experiments.runner: running no_overlap / seed 5 / baselines
+2026-11-11 02:53:17 INFO    cadgnn.generator.events: generated 74790 events on 24500 nodes / 36000 edges (seed 1)
+2026-11-11 02:53:18 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / gated
+2026-11-11 02:53:18 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:53:51 INFO    cadgnn.training.trainer: stopping early at epoch 31, best was 16
+2026-11-11 02:53:51 INFO    cadgnn.training.trainer: best validation loss 0.4071 at epoch 16
+2026-11-11 02:53:53 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / concat
+2026-11-11 02:53:53 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:54:19 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 02:54:19 INFO    cadgnn.training.trainer: best validation loss 0.4159 at epoch 12
+2026-11-11 02:54:20 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / temporal_only
+2026-11-11 02:54:21 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:54:35 INFO    cadgnn.training.trainer: stopping early at epoch 38, best was 23
+2026-11-11 02:54:35 INFO    cadgnn.training.trainer: best validation loss 0.6504 at epoch 23
+2026-11-11 02:54:36 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / spatial_only
+2026-11-11 02:54:36 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:54:53 INFO    cadgnn.training.trainer: stopping early at epoch 18, best was 3
+2026-11-11 02:54:53 INFO    cadgnn.training.trainer: best validation loss 0.5150 at epoch 3
+2026-11-11 02:54:54 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / continuum_style
+2026-11-11 02:54:54 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:55:51 INFO    cadgnn.training.trainer: stopping early at epoch 30, best was 15
+2026-11-11 02:55:51 INFO    cadgnn.training.trainer: best validation loss 0.4059 at epoch 15
+2026-11-11 02:55:54 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 1 / baselines
+2026-11-11 02:55:58 INFO    cadgnn.generator.events: generated 74823 events on 24500 nodes / 36000 edges (seed 2)
+2026-11-11 02:55:59 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / gated
+2026-11-11 02:55:59 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:56:37 INFO    cadgnn.training.trainer: stopping early at epoch 34, best was 19
+2026-11-11 02:56:37 INFO    cadgnn.training.trainer: best validation loss 0.4195 at epoch 19
+2026-11-11 02:56:39 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / concat
+2026-11-11 02:56:39 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:57:11 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 02:57:11 INFO    cadgnn.training.trainer: best validation loss 0.4904 at epoch 12
+2026-11-11 02:57:12 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / temporal_only
+2026-11-11 02:57:12 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:57:25 INFO    cadgnn.training.trainer: stopping early at epoch 33, best was 18
+2026-11-11 02:57:25 INFO    cadgnn.training.trainer: best validation loss 0.6688 at epoch 18
+2026-11-11 02:57:26 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / spatial_only
+2026-11-11 02:57:27 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:57:50 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 02:57:50 INFO    cadgnn.training.trainer: best validation loss 0.5605 at epoch 10
+2026-11-11 02:57:51 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / continuum_style
+2026-11-11 02:57:51 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:58:52 INFO    cadgnn.training.trainer: stopping early at epoch 30, best was 15
+2026-11-11 02:58:52 INFO    cadgnn.training.trainer: best validation loss 0.5164 at epoch 15
+2026-11-11 02:58:55 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 2 / baselines
+2026-11-11 02:58:59 INFO    cadgnn.generator.events: generated 74867 events on 24500 nodes / 36000 edges (seed 3)
+2026-11-11 02:59:01 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / gated
+2026-11-11 02:59:01 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 02:59:23 INFO    cadgnn.training.trainer: stopping early at epoch 19, best was 4
+2026-11-11 02:59:23 INFO    cadgnn.training.trainer: best validation loss 0.4251 at epoch 4
+2026-11-11 02:59:24 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / concat
+2026-11-11 02:59:24 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:00:31 INFO    cadgnn.training.trainer: stopping early at epoch 56, best was 41
+2026-11-11 03:00:31 INFO    cadgnn.training.trainer: best validation loss 0.3397 at epoch 41
+2026-11-11 03:00:33 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / temporal_only
+2026-11-11 03:00:33 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:00:49 INFO    cadgnn.training.trainer: stopping early at epoch 39, best was 24
+2026-11-11 03:00:49 INFO    cadgnn.training.trainer: best validation loss 0.5840 at epoch 24
+2026-11-11 03:00:50 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / spatial_only
+2026-11-11 03:00:50 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:01:18 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:01:18 INFO    cadgnn.training.trainer: best validation loss 0.3883 at epoch 12
+2026-11-11 03:01:20 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / continuum_style
+2026-11-11 03:01:20 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:02:25 INFO    cadgnn.training.trainer: stopping early at epoch 30, best was 15
+2026-11-11 03:02:25 INFO    cadgnn.training.trainer: best validation loss 0.4554 at epoch 15
+2026-11-11 03:02:28 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 3 / baselines
+2026-11-11 03:02:32 INFO    cadgnn.generator.events: generated 74820 events on 24500 nodes / 36000 edges (seed 4)
+2026-11-11 03:02:34 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / gated
+2026-11-11 03:02:34 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:03:09 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:03:09 INFO    cadgnn.training.trainer: best validation loss 0.3111 at epoch 12
+2026-11-11 03:03:10 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / concat
+2026-11-11 03:03:11 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:04:01 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:04:01 INFO    cadgnn.training.trainer: best validation loss 0.3067 at epoch 12
+2026-11-11 03:04:03 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / temporal_only
+2026-11-11 03:04:03 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:04:20 INFO    cadgnn.training.trainer: stopping early at epoch 31, best was 16
+2026-11-11 03:04:20 INFO    cadgnn.training.trainer: best validation loss 0.5557 at epoch 16
+2026-11-11 03:04:21 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / spatial_only
+2026-11-11 03:04:21 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:04:56 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 03:04:56 INFO    cadgnn.training.trainer: best validation loss 0.4707 at epoch 13
+2026-11-11 03:04:58 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / continuum_style
+2026-11-11 03:04:58 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:28:45 INFO    cadgnn.training.trainer: stopping early at epoch 33, best was 18
+2026-11-11 03:28:45 INFO    cadgnn.training.trainer: best validation loss 0.4126 at epoch 18
+2026-11-11 03:28:49 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 4 / baselines
+2026-11-11 03:28:54 INFO    cadgnn.generator.events: generated 74862 events on 24500 nodes / 36000 edges (seed 5)
+2026-11-11 03:28:56 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / gated
+2026-11-11 03:28:57 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:29:31 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 03:29:31 INFO    cadgnn.training.trainer: best validation loss 0.2562 at epoch 10
+2026-11-11 03:29:33 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / concat
+2026-11-11 03:29:33 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:30:09 INFO    cadgnn.training.trainer: stopping early at epoch 31, best was 16
+2026-11-11 03:30:09 INFO    cadgnn.training.trainer: best validation loss 0.2307 at epoch 16
+2026-11-11 03:30:10 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / temporal_only
+2026-11-11 03:30:11 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:30:28 INFO    cadgnn.training.trainer: stopping early at epoch 41, best was 26
+2026-11-11 03:30:28 INFO    cadgnn.training.trainer: best validation loss 0.3968 at epoch 26
+2026-11-11 03:30:29 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / spatial_only
+2026-11-11 03:30:30 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:31:07 INFO    cadgnn.training.trainer: stopping early at epoch 37, best was 22
+2026-11-11 03:31:07 INFO    cadgnn.training.trainer: best validation loss 0.2844 at epoch 22
+2026-11-11 03:31:08 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / continuum_style
+2026-11-11 03:31:09 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:32:55 INFO    cadgnn.training.trainer: stopping early at epoch 51, best was 36
+2026-11-11 03:32:55 INFO    cadgnn.training.trainer: best validation loss 0.2182 at epoch 36
+2026-11-11 03:32:58 INFO    cadgnn.experiments.runner: running slow_campaigns / seed 5 / baselines
+2026-11-11 03:33:03 INFO    cadgnn.generator.events: generated 74790 events on 24310 nodes / 36000 edges (seed 1)
+2026-11-11 03:33:05 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / gated
+2026-11-11 03:33:05 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:33:27 INFO    cadgnn.training.trainer: stopping early at epoch 18, best was 3
+2026-11-11 03:33:27 INFO    cadgnn.training.trainer: best validation loss 0.5737 at epoch 3
+2026-11-11 03:33:28 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / concat
+2026-11-11 03:33:29 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:33:50 INFO    cadgnn.training.trainer: stopping early at epoch 19, best was 4
+2026-11-11 03:33:50 INFO    cadgnn.training.trainer: best validation loss 0.4802 at epoch 4
+2026-11-11 03:33:51 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / temporal_only
+2026-11-11 03:33:52 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:33:59 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 03:33:59 INFO    cadgnn.training.trainer: best validation loss 0.7531 at epoch 5
+2026-11-11 03:34:01 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / spatial_only
+2026-11-11 03:34:01 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:34:19 INFO    cadgnn.training.trainer: stopping early at epoch 18, best was 3
+2026-11-11 03:34:19 INFO    cadgnn.training.trainer: best validation loss 0.5234 at epoch 3
+2026-11-11 03:34:21 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / continuum_style
+2026-11-11 03:34:21 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:35:08 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:35:08 INFO    cadgnn.training.trainer: best validation loss 0.4412 at epoch 7
+2026-11-11 03:35:12 INFO    cadgnn.experiments.runner: running crowded_networks / seed 1 / baselines
+2026-11-11 03:35:16 INFO    cadgnn.generator.events: generated 74823 events on 24310 nodes / 36000 edges (seed 2)
+2026-11-11 03:35:18 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / gated
+2026-11-11 03:35:18 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:35:44 INFO    cadgnn.training.trainer: stopping early at epoch 21, best was 6
+2026-11-11 03:35:44 INFO    cadgnn.training.trainer: best validation loss 0.5694 at epoch 6
+2026-11-11 03:35:45 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / concat
+2026-11-11 03:35:45 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:36:09 INFO    cadgnn.training.trainer: stopping early at epoch 19, best was 4
+2026-11-11 03:36:09 INFO    cadgnn.training.trainer: best validation loss 0.5282 at epoch 4
+2026-11-11 03:36:10 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / temporal_only
+2026-11-11 03:36:11 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:36:21 INFO    cadgnn.training.trainer: stopping early at epoch 23, best was 8
+2026-11-11 03:36:21 INFO    cadgnn.training.trainer: best validation loss 0.7481 at epoch 8
+2026-11-11 03:36:23 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / spatial_only
+2026-11-11 03:36:23 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:36:49 INFO    cadgnn.training.trainer: stopping early at epoch 21, best was 6
+2026-11-11 03:36:49 INFO    cadgnn.training.trainer: best validation loss 0.6034 at epoch 6
+2026-11-11 03:36:50 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / continuum_style
+2026-11-11 03:36:51 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:38:07 INFO    cadgnn.training.trainer: stopping early at epoch 35, best was 20
+2026-11-11 03:38:07 INFO    cadgnn.training.trainer: best validation loss 0.4777 at epoch 20
+2026-11-11 03:38:11 INFO    cadgnn.experiments.runner: running crowded_networks / seed 2 / baselines
+2026-11-11 03:38:16 INFO    cadgnn.generator.events: generated 74867 events on 24310 nodes / 36000 edges (seed 3)
+2026-11-11 03:38:17 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / gated
+2026-11-11 03:38:17 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:38:54 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:38:54 INFO    cadgnn.training.trainer: best validation loss 0.4243 at epoch 12
+2026-11-11 03:38:56 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / concat
+2026-11-11 03:38:56 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:39:29 INFO    cadgnn.training.trainer: stopping early at epoch 24, best was 9
+2026-11-11 03:39:29 INFO    cadgnn.training.trainer: best validation loss 0.3826 at epoch 9
+2026-11-11 03:39:31 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / temporal_only
+2026-11-11 03:39:31 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:39:42 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:39:42 INFO    cadgnn.training.trainer: best validation loss 0.6299 at epoch 7
+2026-11-11 03:39:43 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / spatial_only
+2026-11-11 03:39:43 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:40:15 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 03:40:15 INFO    cadgnn.training.trainer: best validation loss 0.4460 at epoch 13
+2026-11-11 03:40:17 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / continuum_style
+2026-11-11 03:40:17 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:41:38 INFO    cadgnn.training.trainer: stopping early at epoch 37, best was 22
+2026-11-11 03:41:38 INFO    cadgnn.training.trainer: best validation loss 0.4446 at epoch 22
+2026-11-11 03:41:41 INFO    cadgnn.experiments.runner: running crowded_networks / seed 3 / baselines
+2026-11-11 03:41:46 INFO    cadgnn.generator.events: generated 74820 events on 24310 nodes / 36000 edges (seed 4)
+2026-11-11 03:41:47 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / gated
+2026-11-11 03:41:47 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:42:10 INFO    cadgnn.training.trainer: stopping early at epoch 19, best was 4
+2026-11-11 03:42:10 INFO    cadgnn.training.trainer: best validation loss 0.5108 at epoch 4
+2026-11-11 03:42:11 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / concat
+2026-11-11 03:42:11 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:42:33 INFO    cadgnn.training.trainer: stopping early at epoch 19, best was 4
+2026-11-11 03:42:33 INFO    cadgnn.training.trainer: best validation loss 0.5321 at epoch 4
+2026-11-11 03:42:34 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / temporal_only
+2026-11-11 03:42:35 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:42:43 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 03:42:43 INFO    cadgnn.training.trainer: best validation loss 0.7770 at epoch 5
+2026-11-11 03:42:44 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / spatial_only
+2026-11-11 03:42:45 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:43:07 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:43:07 INFO    cadgnn.training.trainer: best validation loss 0.5457 at epoch 7
+2026-11-11 03:43:09 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / continuum_style
+2026-11-11 03:43:09 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:44:10 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 03:44:10 INFO    cadgnn.training.trainer: best validation loss 0.5449 at epoch 14
+2026-11-11 03:44:13 INFO    cadgnn.experiments.runner: running crowded_networks / seed 4 / baselines
+2026-11-11 03:44:18 INFO    cadgnn.generator.events: generated 74862 events on 24310 nodes / 36000 edges (seed 5)
+2026-11-11 03:44:20 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / gated
+2026-11-11 03:44:20 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:44:53 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:44:53 INFO    cadgnn.training.trainer: best validation loss 0.3487 at epoch 12
+2026-11-11 03:44:55 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / concat
+2026-11-11 03:44:55 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:45:30 INFO    cadgnn.training.trainer: stopping early at epoch 23, best was 8
+2026-11-11 03:45:30 INFO    cadgnn.training.trainer: best validation loss 0.3346 at epoch 8
+2026-11-11 03:45:31 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / temporal_only
+2026-11-11 03:45:32 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:45:43 INFO    cadgnn.training.trainer: stopping early at epoch 20, best was 5
+2026-11-11 03:45:43 INFO    cadgnn.training.trainer: best validation loss 0.7322 at epoch 5
+2026-11-11 03:45:44 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / spatial_only
+2026-11-11 03:45:44 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:46:28 INFO    cadgnn.training.trainer: stopping early at epoch 27, best was 12
+2026-11-11 03:46:28 INFO    cadgnn.training.trainer: best validation loss 0.3607 at epoch 12
+2026-11-11 03:46:29 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / continuum_style
+2026-11-11 03:46:30 INFO    cadgnn.training.run: split: 360 train, 120 val, 120 test
+2026-11-11 03:48:06 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 03:48:06 INFO    cadgnn.training.trainer: best validation loss 0.3385 at epoch 14
+2026-11-11 03:48:10 INFO    cadgnn.experiments.runner: running crowded_networks / seed 5 / baselines
+2026-11-11 03:48:16 INFO    cadgnn.generator.events: generated 74746 events on 24494 nodes / 36000 edges (seed 1)
+2026-11-11 03:48:18 INFO    cadgnn.experiments.runner: running randomised / seed 1 / gated
+2026-11-11 03:48:18 INFO    cadgnn.training.run: split: 362 train, 121 val, 121 test
+2026-11-11 03:49:07 INFO    cadgnn.training.trainer: stopping early at epoch 28, best was 13
+2026-11-11 03:49:07 INFO    cadgnn.training.trainer: best validation loss 0.3567 at epoch 13
+2026-11-11 03:49:09 INFO    cadgnn.experiments.runner: running randomised / seed 1 / concat
+2026-11-11 03:49:09 INFO    cadgnn.training.run: split: 362 train, 121 val, 121 test
+2026-11-11 03:49:47 INFO    cadgnn.training.trainer: stopping early at epoch 21, best was 6
+2026-11-11 03:49:47 INFO    cadgnn.training.trainer: best validation loss 0.4109 at epoch 6
+2026-11-11 03:49:49 INFO    cadgnn.experiments.runner: running randomised / seed 1 / temporal_only
+2026-11-11 03:49:49 INFO    cadgnn.training.run: split: 362 train, 121 val, 121 test
+2026-11-11 03:50:07 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 03:50:07 INFO    cadgnn.training.trainer: best validation loss 0.7349 at epoch 14
+2026-11-11 03:50:08 INFO    cadgnn.experiments.runner: running randomised / seed 1 / spatial_only
+2026-11-11 03:50:09 INFO    cadgnn.training.run: split: 362 train, 121 val, 121 test
+2026-11-11 03:50:45 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 03:50:45 INFO    cadgnn.training.trainer: best validation loss 0.4684 at epoch 10
+2026-11-11 03:50:46 INFO    cadgnn.experiments.runner: running randomised / seed 1 / continuum_style
+2026-11-11 03:50:47 INFO    cadgnn.training.run: split: 362 train, 121 val, 121 test
+2026-11-11 03:52:10 INFO    cadgnn.training.trainer: stopping early at epoch 29, best was 14
+2026-11-11 03:52:10 INFO    cadgnn.training.trainer: best validation loss 0.4195 at epoch 14
+2026-11-11 03:52:13 INFO    cadgnn.experiments.runner: running randomised / seed 1 / baselines
+2026-11-11 03:52:19 INFO    cadgnn.generator.events: generated 74686 events on 24391 nodes / 36000 edges (seed 2)
+2026-11-11 03:52:21 INFO    cadgnn.experiments.runner: running randomised / seed 2 / gated
+2026-11-11 03:52:21 INFO    cadgnn.training.run: split: 351 train, 117 val, 117 test
+2026-11-11 03:53:03 INFO    cadgnn.training.trainer: stopping early at epoch 26, best was 11
+2026-11-11 03:53:03 INFO    cadgnn.training.trainer: best validation loss 0.3812 at epoch 11
+2026-11-11 03:53:04 INFO    cadgnn.experiments.runner: running randomised / seed 2 / concat
+2026-11-11 03:53:05 INFO    cadgnn.training.run: split: 351 train, 117 val, 117 test
+2026-11-11 03:53:58 INFO    cadgnn.training.trainer: stopping early at epoch 34, best was 19
+2026-11-11 03:53:58 INFO    cadgnn.training.trainer: best validation loss 0.4083 at epoch 19
+2026-11-11 03:54:00 INFO    cadgnn.experiments.runner: running randomised / seed 2 / temporal_only
+2026-11-11 03:54:00 INFO    cadgnn.training.run: split: 351 train, 117 val, 117 test
+2026-11-11 03:54:18 INFO    cadgnn.training.trainer: stopping early at epoch 31, best was 16
+2026-11-11 03:54:18 INFO    cadgnn.training.trainer: best validation loss 0.8146 at epoch 16
+2026-11-11 03:54:19 INFO    cadgnn.experiments.runner: running randomised / seed 2 / spatial_only
+2026-11-11 03:54:19 INFO    cadgnn.training.run: split: 351 train, 117 val, 117 test
+2026-11-11 03:54:55 INFO    cadgnn.training.trainer: stopping early at epoch 26, best was 11
+2026-11-11 03:54:55 INFO    cadgnn.training.trainer: best validation loss 0.4507 at epoch 11
+2026-11-11 03:54:57 INFO    cadgnn.experiments.runner: running randomised / seed 2 / continuum_style
+2026-11-11 03:54:57 INFO    cadgnn.training.run: split: 351 train, 117 val, 117 test
+2026-11-11 03:57:07 INFO    cadgnn.training.trainer: stopping early at epoch 47, best was 32
+2026-11-11 03:57:07 INFO    cadgnn.training.trainer: best validation loss 0.4808 at epoch 32
+2026-11-11 03:57:11 INFO    cadgnn.experiments.runner: running randomised / seed 2 / baselines
+2026-11-11 03:57:16 INFO    cadgnn.generator.events: generated 75291 events on 24413 nodes / 36000 edges (seed 3)
+2026-11-11 03:57:19 INFO    cadgnn.experiments.runner: running randomised / seed 3 / gated
+2026-11-11 03:57:19 INFO    cadgnn.training.run: split: 419 train, 140 val, 140 test
+2026-11-11 03:58:03 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:58:03 INFO    cadgnn.training.trainer: best validation loss 0.4993 at epoch 7
+2026-11-11 03:58:05 INFO    cadgnn.experiments.runner: running randomised / seed 3 / concat
+2026-11-11 03:58:05 INFO    cadgnn.training.run: split: 419 train, 140 val, 140 test
+2026-11-11 03:58:50 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:58:50 INFO    cadgnn.training.trainer: best validation loss 0.5108 at epoch 7
+2026-11-11 03:58:52 INFO    cadgnn.experiments.runner: running randomised / seed 3 / temporal_only
+2026-11-11 03:58:53 INFO    cadgnn.training.run: split: 419 train, 140 val, 140 test
+2026-11-11 03:59:08 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 03:59:08 INFO    cadgnn.training.trainer: best validation loss 0.7077 at epoch 7
+2026-11-11 03:59:10 INFO    cadgnn.experiments.runner: running randomised / seed 3 / spatial_only
+2026-11-11 03:59:10 INFO    cadgnn.training.run: split: 419 train, 140 val, 140 test
+2026-11-11 04:00:12 INFO    cadgnn.training.trainer: stopping early at epoch 34, best was 19
+2026-11-11 04:00:12 INFO    cadgnn.training.trainer: best validation loss 0.5418 at epoch 19
+2026-11-11 04:00:14 INFO    cadgnn.experiments.runner: running randomised / seed 3 / continuum_style
+2026-11-11 04:00:14 INFO    cadgnn.training.run: split: 419 train, 140 val, 140 test
+2026-11-11 04:02:37 INFO    cadgnn.training.trainer: stopping early at epoch 42, best was 27
+2026-11-11 04:02:37 INFO    cadgnn.training.trainer: best validation loss 0.4256 at epoch 27
+2026-11-11 04:02:42 INFO    cadgnn.experiments.runner: running randomised / seed 3 / baselines
+2026-11-11 04:02:47 INFO    cadgnn.generator.events: generated 74195 events on 24403 nodes / 36000 edges (seed 4)
+2026-11-11 04:02:49 INFO    cadgnn.experiments.runner: running randomised / seed 4 / gated
+2026-11-11 04:02:49 INFO    cadgnn.training.run: split: 279 train, 93 val, 93 test
+2026-11-11 04:03:20 INFO    cadgnn.training.trainer: stopping early at epoch 24, best was 9
+2026-11-11 04:03:20 INFO    cadgnn.training.trainer: best validation loss 0.3992 at epoch 9
+2026-11-11 04:03:22 INFO    cadgnn.experiments.runner: running randomised / seed 4 / concat
+2026-11-11 04:03:22 INFO    cadgnn.training.run: split: 279 train, 93 val, 93 test
+2026-11-11 04:03:54 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 04:03:54 INFO    cadgnn.training.trainer: best validation loss 0.4120 at epoch 10
+2026-11-11 04:03:56 INFO    cadgnn.experiments.runner: running randomised / seed 4 / temporal_only
+2026-11-11 04:03:56 INFO    cadgnn.training.run: split: 279 train, 93 val, 93 test
+2026-11-11 04:04:08 INFO    cadgnn.training.trainer: stopping early at epoch 26, best was 11
+2026-11-11 04:04:08 INFO    cadgnn.training.trainer: best validation loss 0.6241 at epoch 11
+2026-11-11 04:04:09 INFO    cadgnn.experiments.runner: running randomised / seed 4 / spatial_only
+2026-11-11 04:04:10 INFO    cadgnn.training.run: split: 279 train, 93 val, 93 test
+2026-11-11 04:04:37 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 04:04:37 INFO    cadgnn.training.trainer: best validation loss 0.4562 at epoch 10
+2026-11-11 04:04:39 INFO    cadgnn.experiments.runner: running randomised / seed 4 / continuum_style
+2026-11-11 04:04:40 INFO    cadgnn.training.run: split: 279 train, 93 val, 93 test
+2026-11-11 04:06:17 INFO    cadgnn.training.trainer: stopping early at epoch 43, best was 28
+2026-11-11 04:06:17 INFO    cadgnn.training.trainer: best validation loss 0.3970 at epoch 28
+2026-11-11 04:06:21 INFO    cadgnn.experiments.runner: running randomised / seed 4 / baselines
+2026-11-11 04:06:25 INFO    cadgnn.generator.events: generated 74288 events on 24490 nodes / 36000 edges (seed 5)
+2026-11-11 04:06:27 INFO    cadgnn.experiments.runner: running randomised / seed 5 / gated
+2026-11-11 04:06:28 INFO    cadgnn.training.run: split: 294 train, 97 val, 97 test
+2026-11-11 04:07:03 INFO    cadgnn.training.trainer: stopping early at epoch 22, best was 7
+2026-11-11 04:07:03 INFO    cadgnn.training.trainer: best validation loss 0.4027 at epoch 7
+2026-11-11 04:07:05 INFO    cadgnn.experiments.runner: running randomised / seed 5 / concat
+2026-11-11 04:07:06 INFO    cadgnn.training.run: split: 294 train, 97 val, 97 test
+2026-11-11 04:07:54 INFO    cadgnn.training.trainer: stopping early at epoch 32, best was 17
+2026-11-11 04:07:54 INFO    cadgnn.training.trainer: best validation loss 0.3359 at epoch 17
+2026-11-11 04:07:56 INFO    cadgnn.experiments.runner: running randomised / seed 5 / temporal_only
+2026-11-11 04:07:56 INFO    cadgnn.training.run: split: 294 train, 97 val, 97 test
+2026-11-11 04:08:08 INFO    cadgnn.training.trainer: stopping early at epoch 25, best was 10
+2026-11-11 04:08:08 INFO    cadgnn.training.trainer: best validation loss 0.7193 at epoch 10
+2026-11-11 04:08:09 INFO    cadgnn.experiments.runner: running randomised / seed 5 / spatial_only
+2026-11-11 04:08:09 INFO    cadgnn.training.run: split: 294 train, 97 val, 97 test
+2026-11-11 04:09:00 INFO    cadgnn.training.trainer: stopping early at epoch 41, best was 26
+2026-11-11 04:09:00 INFO    cadgnn.training.trainer: best validation loss 0.3588 at epoch 26
+2026-11-11 04:09:02 INFO    cadgnn.experiments.runner: running randomised / seed 5 / continuum_style
+2026-11-11 04:09:02 INFO    cadgnn.training.run: split: 294 train, 97 val, 97 test
+2026-11-11 04:10:22 INFO    cadgnn.training.trainer: stopping early at epoch 33, best was 18
+2026-11-11 04:10:22 INFO    cadgnn.training.trainer: best validation loss 0.3759 at epoch 18
+2026-11-11 04:10:25 INFO    cadgnn.experiments.runner: running randomised / seed 5 / baselines
+125 runs finished
+           default gated                test F1 0.790  FPR 0.205
+           default concat               test F1 0.806  FPR 0.173
+           default temporal_only        test F1 0.666  FPR 0.365
+           default spatial_only         test F1 0.754  FPR 0.265
+           default continuum_style      test F1 0.803  FPR 0.163
+           default rule_based           test F1 0.790  FPR 0.223
+           default logistic_regression  test F1 0.823  FPR 0.158
+           default random_forest        test F1 0.858  FPR 0.107 (selected on validation)
+        no_overlap gated                test F1 1.000  FPR 0.000
+        no_overlap concat               test F1 1.000  FPR 0.000
+        no_overlap temporal_only        test F1 1.000  FPR 0.000
+        no_overlap spatial_only         test F1 1.000  FPR 0.000 (selected on validation)
+        no_overlap continuum_style      test F1 1.000  FPR 0.000
+        no_overlap rule_based           test F1 0.979  FPR 0.000
+        no_overlap logistic_regression  test F1 1.000  FPR 0.000
+        no_overlap random_forest        test F1 1.000  FPR 0.000
+    slow_campaigns gated                test F1 0.848  FPR 0.150
+    slow_campaigns concat               test F1 0.855  FPR 0.148
+    slow_campaigns temporal_only        test F1 0.784  FPR 0.163
+    slow_campaigns spatial_only         test F1 0.754  FPR 0.265
+    slow_campaigns continuum_style      test F1 0.816  FPR 0.210
+    slow_campaigns rule_based           test F1 0.761  FPR 0.277
+    slow_campaigns logistic_regression  test F1 0.848  FPR 0.110
+    slow_campaigns random_forest        test F1 0.921  FPR 0.048 (selected on validation)
+  crowded_networks gated                test F1 0.782  FPR 0.177
+  crowded_networks concat               test F1 0.784  FPR 0.165
+  crowded_networks temporal_only        test F1 0.666  FPR 0.365
+  crowded_networks spatial_only         test F1 0.738  FPR 0.275
+  crowded_networks continuum_style      test F1 0.809  FPR 0.145
+  crowded_networks rule_based           test F1 0.750  FPR 0.215
+  crowded_networks logistic_regression  test F1 0.806  FPR 0.160
+  crowded_networks random_forest        test F1 0.846  FPR 0.120 (selected on validation)
+        randomised gated                test F1 0.753  FPR 0.141
+        randomised concat               test F1 0.779  FPR 0.154
+        randomised temporal_only        test F1 0.579  FPR 0.313
+        randomised spatial_only         test F1 0.724  FPR 0.187
+        randomised continuum_style      test F1 0.733  FPR 0.102
+        randomised rule_based           test F1 0.729  FPR 0.208
+        randomised logistic_regression  test F1 0.815  FPR 0.042
+        randomised random_forest        test F1 0.886  FPR 0.078 (selected on validation)
+  wrote output\experiments\results.csv
+  wrote output\experiments\summary.csv
+  wrote output\experiments\summary.md
+
+(.venv) D:\raw-data\NCI\Projects-Sem-III\Thesis Code>

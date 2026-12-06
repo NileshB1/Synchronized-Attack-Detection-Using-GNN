@@ -1,0 +1,26 @@
+#phase 4
+(.venv) <project>>pytest tests/test_model_inputs.py tests/test_dual_stream.py
+=================================================================== test session starts ===================================================================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0
+rootdir: <project>
+configfile: pyproject.toml
+collected 38 items
+
+tests\test_model_inputs.py ..................                                                                                                        [ 47%]
+tests\test_dual_stream.py ....................                                                                                                       [100%]
+
+=================================================================== 38 passed in 6.01s ====================================================================
+
+#phase5
+(.venv) <project>>pytest tests/test_temporal_stream.py
+=================================================================== test session starts ===================================================================
+platform win32 -- Python 3.12.3, pytest-9.1.1, pluggy-1.7.0
+rootdir: <project>
+configfile: pyproject.toml
+collected 15 items
+
+tests\test_temporal_stream.py ...............                                                                                                        [100%]
+
+=================================================================== 15 passed in 3.90s ====================================================================
+
+(.venv) <project>>
